@@ -56,13 +56,15 @@ export default function HeroSection() {
               transition={{ duration: 0.8, delay: 0.1 }}
               className="flex items-center gap-2 mb-8 border border-white/10 bg-white/5 px-3 py-1.5 rounded-full backdrop-blur-md"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              {/* FIX 2: Menghapus animate-pulse */}
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span className="text-[10px] font-mono tracking-widest text-white/60 uppercase">
                 {profile.availability}
               </span>
             </motion.div>
 
-            <h1 className="text-[clamp(2.5rem,7vw,5.5rem)] font-medium tracking-[-0.04em] leading-[1.05] text-white drop-shadow-xl">
+            {/* FIX 3: Menambahkan font-display untuk judul */}
+            <h1 className="text-[clamp(2.5rem,7vw,5.5rem)] font-display font-medium tracking-[-0.04em] leading-[1.05] text-white drop-shadow-xl">
               <span className="block overflow-hidden pb-[0.1em]">
                 <motion.span 
                   initial={{ y: "100%" }}
@@ -85,11 +87,12 @@ export default function HeroSection() {
               </span>
             </h1>
 
+            {/* FIX 3: Mengubah font-light menjadi font-normal font-sans (400) */}
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.6 }}
-              className="mt-6 max-w-xl text-[14px] md:text-[16px] text-white/60 leading-relaxed font-light drop-shadow-md"
+              className="mt-6 max-w-xl text-[14px] md:text-[16px] text-white/60 leading-relaxed font-sans font-normal drop-shadow-md"
             >
               I design robust web architectures and integrate machine learning models into production environments.
             </motion.p>
@@ -117,14 +120,12 @@ export default function HeroSection() {
             transformPerspective: 1500,
             transformStyle: "preserve-3d",
           }}
-          // RASIO DI HP DIUBAH JADI LEBIH KOTAK (4/3), DI DESKTOP TETAP 16/10
           className="relative w-[92vw] md:w-[90vw] max-w-[1000px] aspect-[4/3] sm:aspect-[16/10] rounded-xl bg-[#111] border border-white/10 shadow-[0_30px_80px_-20px_rgba(0,0,0,1),inset_0_1px_0_rgba(255,255,255,0.1)] z-10"
         >
           <div className="absolute inset-[1%] rounded-lg bg-[#000] overflow-hidden border border-white/5">
             
             <motion.div
               style={{ opacity: screenOpacity }}
-              // PADDING DI HP DIKECILKAN (p-4)
               className="w-full h-full flex flex-col p-4 sm:p-8 md:p-12 relative bg-[#050505]"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent pointer-events-none" />
@@ -144,27 +145,27 @@ export default function HeroSection() {
                 <p className="text-[8px] md:text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1 md:mb-2">
                   {profile.name}
                 </p>
-                {/* UKURAN JUDUL DI HP DIPERKECIL */}
-                <h2 className="text-[1rem] sm:text-[1.5rem] md:text-[clamp(1.5rem,3vw,2.5rem)] font-medium text-white leading-tight">
+                {/* FIX 3: Menambahkan font-display untuk judul di laptop */}
+                <h2 className="text-[1rem] sm:text-[1.5rem] md:text-[clamp(1.5rem,3vw,2.5rem)] font-display font-medium text-white leading-tight">
                   {profile.title}
                 </h2>
                 
-                {/* DESKRIPSI DISEMBUNYIKAN DI HP (hidden sm:block) */}
-                <p className="mt-2 max-w-md text-[10px] sm:text-[12px] md:text-[14px] text-white/40 leading-relaxed font-light hidden sm:block">
+                {/* FIX 3: Mengubah font-light menjadi font-normal font-sans (400) */}
+                <p className="mt-2 max-w-md text-[10px] sm:text-[12px] md:text-[14px] text-white/40 leading-relaxed font-sans font-normal hidden sm:block">
                   Building scalable backend infrastructure and deploying intelligent AI models to production.
                 </p>
                 
-                {/* TOMBOL DIBUAT LEBIH KECIL DI HP */}
                 <div className="mt-3 md:mt-6 flex flex-wrap gap-2 md:gap-4">
+                  {/* FIX 3: Mengubah font-medium menjadi font-normal agar hanya ada 2 weight (500 & 400) */}
                   <Link
                     to="/projects"
-                    className="text-[9px] sm:text-[11px] font-medium text-black bg-white px-3 py-1.5 md:px-5 md:py-2.5 rounded-sm hover:bg-gray-200 transition-colors"
+                    className="text-[9px] sm:text-[11px] font-normal text-black bg-white px-3 py-1.5 md:px-5 md:py-2.5 rounded-sm hover:bg-gray-200 transition-colors"
                   >
                     View Projects
                   </Link>
                   <Link
                     to="/contact"
-                    className="text-[9px] sm:text-[11px] font-medium text-white border border-white/20 px-3 py-1.5 md:px-5 md:py-2.5 rounded-sm hover:bg-white/5 transition-colors"
+                    className="text-[9px] sm:text-[11px] font-normal text-white border border-white/20 px-3 py-1.5 md:px-5 md:py-2.5 rounded-sm hover:bg-white/5 transition-colors"
                   >
                     Contact
                   </Link>
@@ -194,7 +195,8 @@ export default function HeroSection() {
             className="group flex items-center gap-2 md:gap-3 text-[8px] md:text-[10px] font-mono uppercase tracking-widest text-white hover:text-white/70 transition-colors border border-white/10 bg-white/5 px-3 py-1.5 md:px-4 md:py-2 rounded-full backdrop-blur-md pointer-events-auto"
           >
             Continue
-            <ArrowRight size={12} className="md:w-[14px] md:h-[14px] transition-transform group-hover:translate-x-1" />
+            {/* FIX 1: Ukuran ikon diseragamkan jadi 16px, menghapus override lebar/tinggi, dan set stroke 1.5 */}
+            <ArrowRight size={16} strokeWidth={1.5} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </motion.div>
 

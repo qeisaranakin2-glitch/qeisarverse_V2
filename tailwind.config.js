@@ -16,18 +16,13 @@ export default {
         emerald: "#10b981",
       },
       fontFamily: {
+        // Tell 3: Menambahkan display face (Space Grotesk)
+        display: ["Space Grotesk", "sans-serif"],
+        // Text face tetap Inter
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
-      keyframes: {
-        pulseDot: {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.45", transform: "scale(1.6)" },
-        },
-      },
-      animation: {
-        pulseDot: "pulseDot 2s ease-in-out infinite",
-      },
+      // Tell 2: Menghapus keyframes dan animation pulseDot
     },
   },
   plugins: [],

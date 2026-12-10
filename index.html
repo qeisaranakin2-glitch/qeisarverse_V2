@@ -19,7 +19,6 @@
       property="og:description"
       content="Building intelligent digital experiences. From backend systems to AI-powered interfaces."
     />
-    <!-- Pastikan gambar ini ada di folder public/image/ dan sudah ter-upload ke Vercel -->
     <meta
       property="og:image"
       content="https://qeisarverse.vercel.app/image/qeisarverse.jpeg"
@@ -29,15 +28,20 @@
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2318181b'/%3E%3Ctext x='50' y='64' font-size='46' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ededed'%3EQA%3C/text%3E%3C/svg%3E" />
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Sesuai aturan Two Weights (Space Grotesk 500, Inter 400) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <!-- Visually Hidden H1 untuk SEO & Bot Detector (Karena React SPA tidak merender H1 di HTML awal) -->
+    <h1 style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+      Qeisar Ahmad Anakin — Fullstack AI Engineer
+    </h1>
+    
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
