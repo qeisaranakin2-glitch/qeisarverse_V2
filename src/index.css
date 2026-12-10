@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090b;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    overflow-x: hidden;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .page-x {
+    @apply mx-auto w-full max-w-[1440px] px-[22px] md:px-12 lg:px-20 xl:px-28;
+  }
+  .section-y {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+  .meta {
+    @apply font-mono text-[12px] tracking-[0.04em] text-ink3;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-[11.5px] text-ink2 transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 text-[14px] font-medium text-bg transition-all duration-300 hover:bg-white;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-line bg-surface/60 px-7 text-[14px] font-medium text-ink transition-all duration-300 hover:border-ink3 hover:bg-elevated;
+  }
+}
+
+.glow-line {
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.5), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
