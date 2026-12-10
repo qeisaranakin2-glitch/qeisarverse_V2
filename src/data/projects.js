@@ -188,6 +188,35 @@ export const projects = [
       "Clean and minimal editorial typography",
     ],
   },
+    {
+    id: "qeisarverse-3d",
+    title: "3D INTERACTIVE WORKSPACE",
+    tag: "3D & WebGL",
+    category: "Creative Development",
+    year: "2023",
+    desc: "An immersive 3D web experience built with React Three Fiber, featuring interactive 3D models and smooth GSAP animations.",
+    fullDesc:
+      "This project is a deep dive into creative web development. Built using React Three Fiber (R3F) and Three.js, it renders complex 3D scenes directly in the browser without sacrificing performance. The application features an interactive desk setup (Hacker Room), animated floating objects, and dynamic camera controls. I also integrated GSAP for smooth, timeline-based micro-interactions, proving that 3D web design can be both visually stunning and highly performant.",
+    techStack: ["React.js", "Three.js", "React Three Fiber", "GSAP", "Tailwind CSS"],
+    role: "3D Web Developer",
+    img: "/image/project-3d.jpeg", // Sesuaikan dengan nama file screenshot-mu
+    liveUrl: "https://qeisarverse-3d.vercel.app", // GANTI DENGAN LINK VERCEL ASLI KAMU
+    featured: true,
+    challenges: [
+      "Optimizing heavy 3D models and textures to load quickly on low-end devices and mobile phones.",
+      "Ensuring the UI text remains readable and accessible while floating over a dynamic 3D canvas.",
+    ],
+    solutions: [
+      "Implemented React Suspense and lazy loading for 3D assets, reducing initial load time.",
+      "Used precise z-index layering and pointer-events management to allow users to rotate the 3D scene without blocking text interactions.",
+    ],
+    features: [
+      "Real-time 3D rendering with React Three Fiber",
+      "Interactive camera controls and floating animations",
+      "GSAP timeline animations",
+      "Fully responsive 3D scene scaling",
+    ],
+  },
 ];
 
 export function getProjectIndex(id) {

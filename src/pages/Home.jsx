@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <PageTransition>
       <HeroSection />
-      <ProjectsSection limit={6} />
+      <ProjectsSection limit={8} />
       <AboutSection />
       <SkillsSection />
       <ExperienceSection />
