@@ -111,7 +111,7 @@ export const projects = [
     techStack: ["React.js", "Python", "Tailwind CSS", "Compiler Design", "Vercel"],
     role: "Creator & Fullstack Engineer",
     img: "/image/nusacode.jpeg", // Ganti dengan screenshot Nusacode
-    liveUrl: "https://nusacode-blue.vercel.app/",
+    liveUrl: "https://nusacode12.vercel.app/",
     featured: true,
     challenges: [
       "Designing a robust abstract syntax tree (AST) and ensuring the parser correctly handles nested expressions.",
