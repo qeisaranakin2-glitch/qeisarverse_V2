@@ -12,87 +12,113 @@ export default function HeroSection() {
     offset: ["start start", "end end"],
   });
 
-  // ANIMASI SAAT SCROLL
-  const introOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-  const introY = useTransform(scrollYProgress, [0, 0.3], [0, -80]);
+  const introOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
+  const introY = useTransform(scrollYProgress, [0, 0.25], [0, -50]);
 
-  // Jarak pergerakan laptop sedikit dikurangi untuk mobile
-  const laptopY = useTransform(scrollYProgress, [0.1, 0.5], [150, 0]);
-  const laptopScale = useTransform(scrollYProgress, [0.1, 0.5], [0.7, 1]);
-  const laptopRotateX = useTransform(scrollYProgress, [0.1, 0.5], [35, 0]);
-  const laptopOpacity = useTransform(scrollYProgress, [0.1, 0.25], [0, 1]);
+  const laptopY = useTransform(scrollYProgress, [0.1, 0.4], [100, 0]);
+  const laptopScale = useTransform(scrollYProgress, [0.1, 0.4], [0.8, 1]);
+  const laptopRotateX = useTransform(scrollYProgress, [0.1, 0.4], [20, 0]);
+  const laptopOpacity = useTransform(scrollYProgress, [0.1, 0.2], [0, 1]);
 
-  const screenOpacity = useTransform(scrollYProgress, [0.4, 0.65], [0, 1]);
-  const screenY = useTransform(scrollYProgress, [0.4, 0.65], [20, 0]);
-
-  const infoOpacity = useTransform(scrollYProgress, [0.7, 0.9], [0, 1]);
+  const screenOpacity = useTransform(scrollYProgress, [0.35, 0.6], [0, 1]);
 
   return (
-    // Tinggi scroll dikurangi di mobile (200vh), full di desktop (300vh)
-    <section ref={ref} className="relative h-[200vh] md:h-[300vh] bg-bg">
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+    <section ref={ref} className="relative h-[200vh] md:h-[250vh] bg-[#050505]">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center border-b border-white/[0.05]">
+        
+        {/* ==========================================
+            BACKGROUND: Gambar Kode
+        ========================================== */}
+        <div className="absolute inset-0 pointer-events-none">
+          
+          {/* 1. Gambar Kode (Opacity dinaikkan jadi 35%, blur dikurangi) */}
+          <div 
+            className="absolute inset-0 opacity-35"
+            style={{
+              backgroundImage: "url('/image/background.jpeg')", 
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          />
+          
+          {/* 2. Overlay Gelap (Dibuat melingkar di tengah saja agar pinggirnya tetap gelap) */}
+          <div 
+            className="absolute inset-0"
+            style={{
+              background: "radial-gradient(ellipse at center, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.9) 70%, #050505 100%)"
+            }}
+          />
+        </div>
 
         {/* ==========================================
-            1. TEKS INTRO
+            TEKS INTRO
         ========================================== */}
         <motion.div
           style={{ opacity: introOpacity, y: introY }}
-          className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
+          className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 pointer-events-none"
         >
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center max-w-4xl">
             
-            <motion.p
-              initial={{ opacity: 0, y: -20 }}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-              className="text-[10px] md:text-[11px] font-mono uppercase tracking-[0.3em] text-ink3"
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="flex items-center gap-2 mb-8 border border-white/10 bg-white/5 px-3 py-1.5 rounded-full backdrop-blur-md"
             >
-              {profile.availability}
-            </motion.p>
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[10px] font-mono tracking-widest text-white/60 uppercase">
+                {profile.availability}
+              </span>
+            </motion.div>
 
-            <h1 className="mt-6 md:mt-8 max-w-4xl text-[clamp(1.8rem,7vw,4.5rem)] font-semibold tracking-[-0.03em] leading-[1.05] text-ink">
+            <h1 className="text-[clamp(2.5rem,7vw,5.5rem)] font-medium tracking-[-0.04em] leading-[1.05] text-white drop-shadow-xl">
               <span className="block overflow-hidden pb-[0.1em]">
                 <motion.span 
                   initial={{ y: "100%" }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 1, delay: 0.3, ease: [0.33, 1, 0.68, 1] }}
+                  transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   className="block"
                 >
-                  Building digital experiences
+                  Fullstack Engineering.
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.1em]">
                 <motion.span 
                   initial={{ y: "100%" }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 1, delay: 0.45, ease: [0.33, 1, 0.68, 1] }}
-                  className="block"
+                  transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="block text-white/40"
                 >
-                  that feel <span className="text-ink3">different.</span>
+                  Applied AI Systems.
                 </motion.span>
               </span>
             </h1>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 0.6 }}
+              className="mt-6 max-w-xl text-[14px] md:text-[16px] text-white/60 leading-relaxed font-light drop-shadow-md"
+            >
+              I design robust web architectures and integrate machine learning models into production environments.
+            </motion.p>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.9 }}
-              className="mt-12 md:mt-16 flex items-center gap-2 text-[10px] md:text-[11px] font-mono uppercase tracking-[0.25em] text-ink3"
+              className="mt-12 text-[10px] font-mono tracking-[0.2em] text-white/40 uppercase flex items-center gap-3"
             >
-              <span>Scroll to explore</span>
-              <motion.span
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                ↓
-              </motion.span>
+              <span className="h-px w-8 bg-white/20" />
+              Scroll to explore
+              <span className="h-px w-8 bg-white/20" />
             </motion.div>
 
           </div>
         </motion.div>
 
         {/* ==========================================
-            2. LAPTOP MOCKUP 3D
+            LAPTOP 3D
         ========================================== */}
         <motion.div
           style={{
@@ -100,79 +126,86 @@ export default function HeroSection() {
             scale: laptopScale,
             rotateX: laptopRotateX,
             opacity: laptopOpacity,
-            transformPerspective: 1200,
+            transformPerspective: 1500,
             transformStyle: "preserve-3d",
           }}
-          // Di mobile rasio dibuat 4/3 (lebih kotak) agar teks muat. Di desktop 16/10.
-          className="relative w-[90vw] max-w-[960px] aspect-[4/3] sm:aspect-[16/10] rounded-xl bg-zinc-900 border border-zinc-700/50 shadow-[0_40px_100px_-20px_rgba(0,0,0,1)]"
+          className="relative w-[90vw] max-w-[1000px] aspect-[16/10] rounded-xl bg-[#111] border border-white/10 shadow-[0_30px_80px_-20px_rgba(0,0,0,1),inset_0_1px_0_rgba(255,255,255,0.1)] z-10"
         >
-          <div className="absolute inset-[1.2%] rounded-lg bg-black overflow-hidden border border-zinc-800">
+          <div className="absolute inset-[1%] rounded-lg bg-[#000] overflow-hidden border border-white/5">
             
             <motion.div
-              style={{ opacity: screenOpacity, y: screenY }}
-              className="w-full h-full flex flex-col items-center justify-center px-4 md:px-12 text-center relative"
+              style={{ opacity: screenOpacity }}
+              className="w-full h-full flex flex-col p-6 md:p-12 relative bg-[#050505]"
             >
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent pointer-events-none" />
 
-              <p className="text-[8px] md:text-[11px] font-mono uppercase tracking-[0.35em] text-zinc-500">
-                {profile.name}
-              </p>
-              <h2 className="mt-2 md:mt-6 text-[1.1rem] sm:text-[1.5rem] md:text-[clamp(1.4rem,3.5vw,3rem)] font-semibold leading-tight tracking-tight text-white">
-                {profile.title}
-              </h2>
-              <p className="mt-2 md:mt-4 max-w-md text-[10px] md:text-[14px] text-zinc-400 leading-relaxed hidden sm:block">
-                Building end-to-end systems with precision, motion, and applied AI.
-              </p>
-              
-              {/* Tombol disembunyikan di mobile (hidden sm:flex) biar gak kepotong */}
-              <div className="mt-4 md:mt-8 hidden sm:flex gap-3 md:gap-4">
-                <Link
-                  to="/projects"
-                  className="rounded-full bg-white text-black px-5 md:px-6 py-2 md:py-2.5 text-[12px] md:text-[13px] font-medium hover:bg-zinc-200 transition-colors"
-                >
-                  View Work
-                </Link>
-                <Link
-                  to="/contact"
-                  className="rounded-full border border-zinc-600 text-white px-5 md:px-6 py-2 md:py-2.5 text-[12px] md:text-[13px] font-medium hover:border-white transition-colors"
-                >
-                  Contact Me
-                </Link>
+              <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-auto relative z-10">
+                <div className="flex gap-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                </div>
+                <div className="text-[9px] font-mono text-white/30 uppercase tracking-widest">
+                  System Active
+                </div>
+              </div>
+
+              <div className="mt-auto relative z-10">
+                <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-2">
+                  {profile.name}
+                </p>
+                <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-medium text-white leading-tight">
+                  {profile.title}
+                </h2>
+                <p className="mt-2 max-w-md text-[12px] md:text-[14px] text-white/40 leading-relaxed font-light">
+                  Building scalable backend infrastructure and deploying intelligent AI models to production.
+                </p>
+                
+                <div className="mt-6 flex gap-4">
+                  <Link
+                    to="/projects"
+                    className="text-[11px] font-medium text-black bg-white px-5 py-2.5 rounded-sm hover:bg-gray-200 transition-colors"
+                  >
+                    View Projects
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="text-[11px] font-medium text-white border border-white/20 px-5 py-2.5 rounded-sm hover:bg-white/5 transition-colors"
+                  >
+                    Contact
+                  </Link>
+                </div>
               </div>
             </motion.div>
 
-            <div className="absolute top-1.5 md:top-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-zinc-800 z-10" />
+            <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white/10 z-10" />
           </div>
 
-          <div className="absolute -bottom-2 left-[10%] right-[10%] h-1.5 md:h-2 bg-gradient-to-b from-zinc-700 to-zinc-900 rounded-b-lg shadow-inner" />
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-16 md:w-24 h-1.5 bg-zinc-800 rounded-b-md" />
+          <div className="absolute -bottom-2 left-[10%] right-[10%] h-2 bg-[#0a0a0a] rounded-b-lg border-b border-white/5 shadow-2xl" />
         </motion.div>
 
         {/* ==========================================
-            3. INFO BAWAH
+            INFO BAWAH
         ========================================== */}
         <motion.div
-          style={{ opacity: infoOpacity }}
-          className="absolute bottom-6 md:bottom-8 left-0 right-0 px-6 md:px-12 flex items-end justify-between max-w-[1400px] mx-auto z-10"
+          style={{ opacity: useTransform(scrollYProgress, [0.5, 0.7, 0.8, 0.9], [0, 1, 1, 0]) }}
+          className="absolute bottom-10 left-0 right-0 px-6 md:px-12 flex items-end justify-between max-w-[1400px] mx-auto z-20 pointer-events-none"
         >
-          <div>
-            <p className="text-[9px] md:text-[11px] font-mono uppercase tracking-[0.2em] text-ink3">
-              Fullstack AI Engineer
-            </p>
-            <p className="mt-1 text-[12px] md:text-[14px] text-ink font-medium">
+          <div className="flex items-center gap-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <p className="text-[10px] font-mono uppercase tracking-widest text-white/50">
               {profile.location}
             </p>
           </div>
           <Link
             to="/projects"
-            className="group flex items-center gap-2 md:gap-3 text-[11px] md:text-[13px] font-medium text-ink hover:text-ink2 transition-colors bg-white/5 px-4 py-2 rounded-full backdrop-blur-sm border border-white/10"
+            className="group flex items-center gap-3 text-[10px] font-mono uppercase tracking-widest text-white hover:text-white/70 transition-colors border border-white/10 bg-white/5 px-4 py-2 rounded-full backdrop-blur-md pointer-events-auto"
           >
             Continue
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </motion.div>
 
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 md:h-32 bg-gradient-to-t from-bg to-transparent z-0" />
       </div>
     </section>
   );
