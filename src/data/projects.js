@@ -9,7 +9,7 @@ export const profile = {
   email: "qeisaranakin2@gmail.com", // Ganti dengan email aslimu
   socials: [
     { label: "GitHub", href: "https://github.com/qeisaranakin2-glitch" }, // Ganti dengan link GitHub aslimu
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/qeisar-ahmad-anakin" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/qeisar-ahmad-anakin-76b391380/" },
   ],
 };
 
