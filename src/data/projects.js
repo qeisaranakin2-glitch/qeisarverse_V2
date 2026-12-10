@@ -99,6 +99,95 @@ export const projects = [
       "Smooth scrolling and modern typographic layout",
     ],
   },
+    {
+    id: "nusacode-mini-compiler",
+    title: "NUSACODE COMPILER",
+    tag: "Compiler & Web Tool",
+    category: "Developer Tool",
+    year: "2026",
+    desc: "An interactive web-based compiler environment that allows users to write and execute NusaLang, a custom mini programming language.",
+    fullDesc:
+      "NUSACODE is a sophisticated web-based compiler studio built to demystify how programming languages work. It features 'NusaLang', a custom mini-language whose compiler engine is built entirely with Python. The application visualizes the entire compilation pipeline in real-time: starting from Lexical Analysis (tokenization), Syntax Analysis (AST parsing), Semantic Analysis (type checking), Intermediate Code generation, and finally Runtime Execution. It serves as both an educational tool and a powerful demonstration of compiler design and language processing.",
+    techStack: ["React.js", "Python", "Tailwind CSS", "Compiler Design", "Vercel"],
+    role: "Creator & Fullstack Engineer",
+    img: "/image/nusacode.jpeg", // Ganti dengan screenshot Nusacode
+    liveUrl: "https://nusacode-blue.vercel.app/",
+    featured: true,
+    challenges: [
+      "Designing a robust abstract syntax tree (AST) and ensuring the parser correctly handles nested expressions.",
+      "Visualizing the step-by-step compiler pipeline in the UI without overwhelming the user.",
+    ],
+    solutions: [
+      "Implemented a recursive descent parser in Python to accurately build and traverse the AST.",
+      "Created an interactive, step-by-step console UI that clearly logs each phase of the compilation process.",
+    ],
+    features: [
+      "Custom programming language (NusaLang)",
+      "Full compiler pipeline (Lexical to Execution)",
+      "Interactive code editor and real-time console",
+      "Built with a Python-based compiler engine",
+    ],
+  },
+    {
+    id: "movie-review-platform",
+    title: "MOVIE REVIEW PLATFORM",
+    tag: "Web App & API",
+    category: "Entertainment Platform",
+    year: "2025",
+    desc: "A dynamic web application for discovering movies, searching titles, and exploring film details powered by a real-time external API.",
+    fullDesc:
+      "The Movie Review Platform is a modern frontend application built to provide a seamless cinematic discovery experience. It consumes a third-party RESTful API to fetch real-time data, allowing users to search for movies, view detailed synopses, and explore trending titles. The application focuses heavily on UI/UX, implementing smooth transitions, dynamic loading states (skeletons), and a fully responsive layout to ensure a native-like feel across all devices.",
+    techStack: ["React.js", "Vite", "Tailwind CSS", "REST API", "React Router"],
+    role: "Frontend Developer",
+    // GANTI DENGAN SCREENSHOT ASLI KAMU
+    // Simpan gambar di public/image/movie-review.jpeg lalu ubah path di bawah
+    img: "/image/movie-review.jpeg", 
+    liveUrl: "https://project-movie-review-tau.vercel.app/", // Link Vercel kamu
+    featured: true,
+    challenges: [
+      "Handling asynchronous API requests and managing complex loading states without causing layout shifts.",
+      "Implementing efficient search and filtering to prevent performance lag when querying large datasets.",
+    ],
+    solutions: [
+      "Utilized React state management to gracefully handle loading skeletons and error boundaries.",
+      "Implemented debouncing on the search input to minimize redundant API calls and improve performance.",
+    ],
+    features: [
+      "Real-time movie search and filtering",
+      "Detailed movie information and synopsis",
+      "Fully responsive and interactive UI",
+      "Integrated with external Movie Database API",
+    ],
+  },
+    {
+    id: "dino-photography",
+    title: "DINO PHOTOGRAPHY",
+    tag: "Web App",
+    category: "Portfolio Website",
+    year: "2024",
+    desc: "A visually striking portfolio website designed for a professional photographer and videographer, focusing on high-quality image display.",
+    fullDesc:
+      "DINO PHOTOGRAPHY is a frontend web application built to showcase photography and videography work in a clean, immersive gallery. The application prioritizes visual hierarchy, utilizing custom typography, smooth page transitions via Framer Motion, and responsive grid layouts to ensure the photographs remain the center of attention. It demonstrates strong UI/UX principles and modern CSS styling, deployed and optimized for production.",
+    techStack: ["React.js", "Tailwind CSS", "Framer Motion", "Vercel"],
+    role: "Frontend Developer",
+    // Pastikan kamu menyimpan screenshot web ini dengan nama dino-photography.jpeg di folder public/image/
+    img: "/image/dino-photography.jpeg", 
+    liveUrl: "https://web-photographer.vercel.app/",
+    featured: true,
+    challenges: [
+      "Optimizing large image assets to load quickly without sacrificing visual quality.",
+      "Fixing complex layout overlaps to ensure a seamless responsive experience across all screen sizes.",
+    ],
+    solutions: [
+      "Implemented responsive CSS grid and flexbox layouts to adapt the gallery to any device.",
+      "Resolved deployment issues by properly configuring the Create React App build settings on Vercel.",
+    ],
+    features: [
+      "Immersive, responsive image gallery",
+      "Smooth page transitions with Framer Motion",
+      "Clean and minimal editorial typography",
+    ],
+  },
 ];
 
 export function getProjectIndex(id) {

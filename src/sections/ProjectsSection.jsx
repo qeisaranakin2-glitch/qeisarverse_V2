@@ -17,7 +17,8 @@ export default function ProjectsSection({ limit, showHeading = true, headingAs =
               eyebrow="Selected work"
               title={<span id="projects-heading">Projects built with care for the details.</span>}
             >
-              A small collection of web applications and machine-learning experiments.
+              {/* Teks diperbarui agar sesuai dengan branding Fullstack AI */}
+              A collection of full-stack web applications, corporate platforms, and interactive AI-driven experiments.
             </SectionHeading>
             {limit ? (
               <Link to="/projects" className="btn-secondary group shrink-0 self-start md:self-auto">
