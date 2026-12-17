@@ -99,7 +99,7 @@ export const projects = [
       "Smooth scrolling and modern typographic layout",
     ],
   },
-    {
+  {
     id: "nusacode-mini-compiler",
     title: "NUSACODE COMPILER",
     tag: "Compiler & Web Tool",
@@ -128,7 +128,7 @@ export const projects = [
       "Built with a Python-based compiler engine",
     ],
   },
-    {
+  {
     id: "movie-review-platform",
     title: "MOVIE REVIEW PLATFORM",
     tag: "Web App & API",
@@ -139,10 +139,8 @@ export const projects = [
       "The Movie Review Platform is a modern frontend application built to provide a seamless cinematic discovery experience. It consumes a third-party RESTful API to fetch real-time data, allowing users to search for movies, view detailed synopses, and explore trending titles. The application focuses heavily on UI/UX, implementing smooth transitions, dynamic loading states (skeletons), and a fully responsive layout to ensure a native-like feel across all devices.",
     techStack: ["React.js", "Vite", "Tailwind CSS", "REST API", "React Router"],
     role: "Frontend Developer",
-    // GANTI DENGAN SCREENSHOT ASLI KAMU
-    // Simpan gambar di public/image/movie-review.jpeg lalu ubah path di bawah
-    img: "/image/movie-review.jpeg", 
-    liveUrl: "https://project-movie-review-tau.vercel.app/", // Link Vercel kamu
+    img: "/image/movie-review.jpeg",
+    liveUrl: "https://project-movie-review-tau.vercel.app/",
     featured: true,
     challenges: [
       "Handling asynchronous API requests and managing complex loading states without causing layout shifts.",
@@ -159,7 +157,7 @@ export const projects = [
       "Integrated with external Movie Database API",
     ],
   },
-    {
+  {
     id: "dino-photography",
     title: "DINO PHOTOGRAPHY",
     tag: "Web App",
@@ -170,8 +168,7 @@ export const projects = [
       "DINO PHOTOGRAPHY is a frontend web application built to showcase photography and videography work in a clean, immersive gallery. The application prioritizes visual hierarchy, utilizing custom typography, smooth page transitions via Framer Motion, and responsive grid layouts to ensure the photographs remain the center of attention. It demonstrates strong UI/UX principles and modern CSS styling, deployed and optimized for production.",
     techStack: ["React.js", "Tailwind CSS", "Framer Motion", "Vercel"],
     role: "Frontend Developer",
-    // Pastikan kamu menyimpan screenshot web ini dengan nama dino-photography.jpeg di folder public/image/
-    img: "/image/dino-photography.jpeg", 
+    img: "/image/dino-photography.jpeg",
     liveUrl: "https://web-photographer.vercel.app/",
     featured: true,
     challenges: [
@@ -188,7 +185,7 @@ export const projects = [
       "Clean and minimal editorial typography",
     ],
   },
-    {
+  {
     id: "qeisarverse-3d",
     title: "3D INTERACTIVE WORKSPACE",
     tag: "3D & WebGL",
@@ -199,8 +196,8 @@ export const projects = [
       "This project is a deep dive into creative web development. Built using React Three Fiber (R3F) and Three.js, it renders complex 3D scenes directly in the browser without sacrificing performance. The application features an interactive desk setup (Hacker Room), animated floating objects, and dynamic camera controls. I also integrated GSAP for smooth, timeline-based micro-interactions, proving that 3D web design can be both visually stunning and highly performant.",
     techStack: ["React.js", "Three.js", "React Three Fiber", "GSAP", "Tailwind CSS"],
     role: "3D Web Developer",
-    img: "/image/project-3d.jpeg", // Sesuaikan dengan nama file screenshot-mu
-    liveUrl: "https://qeisarverse-3d.vercel.app", // GANTI DENGAN LINK VERCEL ASLI KAMU
+    img: "/image/project-3d.jpeg",
+    liveUrl: "https://qeisarverse-3d.vercel.app",
     featured: true,
     challenges: [
       "Optimizing heavy 3D models and textures to load quickly on low-end devices and mobile phones.",
@@ -215,6 +212,50 @@ export const projects = [
       "Interactive camera controls and floating animations",
       "GSAP timeline animations",
       "Fully responsive 3D scene scaling",
+    ],
+  },
+  {
+    id: "soto-ayam-sulthan",
+    title: "SOTO AYAM SULTHAN — FINANCIAL & INVENTORY SYSTEM",
+    tag: "Fullstack Web App & AI Integration",
+    category: "UMKM Digitalization (Asah 2026 Capstone)",
+    year: "2026",
+    desc: "An end-to-end financial reporting, inventory management, and AI-powered business analytics platform built for a local culinary UMKM.",
+    fullDesc:
+      "Soto Ayam Sulthan is a fullstack web application developed as a Capstone Project (Team A26-CS088, Asah 2026 led by Dicoding & supported by GoTo) to digitalize manual note-taking at a local Soto restaurant. Acting as an AI Full-Stack Developer, I engineered the REST API backend, structured relational database schema, inventory synchronization logic, and frontend integration. The system allows the owner to record daily sales, operational expenses, raw material purchases, and stock usage. It automatically computes profit/loss reports by date range, tracks low-stock alerts, allows deleting depleted stock items, and integrates a Python-based Machine Learning & Generative AI service to generate automated financial insights and recommendations. The application is deployed across Vercel (frontend & AI service) and Railway (backend), secured with Google OAuth via Supabase, strict CORS policies, and custom HTTP security headers.",
+    techStack: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "Supabase (PostgreSQL)",
+      "Google OAuth",
+      "Gemini API",
+      "Python AI API",
+      "Railway",
+      "Vercel",
+    ],
+    role: "AI Full-Stack Developer (Backend, Database & Integration)",
+    img: "/image/soto-sulthan.jpeg", // Simpan screenshot di public/image/soto-sulthan.jpeg
+    featured: true,
+    challenges: [
+      "Integrating a decoupled architecture: React frontend on Vercel, Node/Express backend on Railway, Supabase database, and a separate Python AI service.",
+      "Handling cross-origin requests (CORS) and security headers between production frontend, backend, and Google OAuth redirects.",
+      "Maintaining consistent inventory stock levels when recording purchases, daily usage deductions, and deleting depleted materials while preserving historical transaction reports.",
+    ],
+    solutions: [
+      "Built modular Express REST endpoints connected to Supabase with proper CORS allowlisting, dynamic OAuth redirects (`window.location.origin`), and URL token cleanup after login.",
+      "Configured custom `vercel.json` rewrites for SPA routing and security headers (CSP, HSTS, X-Frame-Options, Referrer-Policy) to protect production routes.",
+      "Designed synchronized inventory workflows: purchases increment stock, usage deductions cap at zero, and depleted items can be safely removed via dedicated DELETE endpoints with foreign-key handling.",
+    ],
+    features: [
+      "Daily sales & operational expense recording with automatic profit/loss calculation",
+      "Relational inventory & raw material stock management (purchase, usage deduction, delete empty stock)",
+      "Interactive financial report dashboard filtered by date range",
+      "Automated AI financial conclusions & recommendations (ML + Generative AI integration)",
+      "Secure Google OAuth authentication via Supabase",
+      "Production-hardened deployment (CORS allowlist, SPA rewrites, HTTP security headers)",
     ],
   },
 ];
